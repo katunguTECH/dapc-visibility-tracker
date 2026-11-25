@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+.next
+.env*
+.clerk
+*.zip
+prisma/dev.db
+npm-debug.log*

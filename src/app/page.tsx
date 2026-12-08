@@ -12,6 +12,7 @@ import { useFreeSearches } from "@/components/FreeSearchesTracker";
 import FreeSearchesModal from "@/components/FreeSearchesModal";
 import { hasCompletedFirstAudit, markFirstAuditCompleted } from "@/utils/audit-storage";
 import BrandingServices from "@/components/BrandingServices";
+import IkonSkillsPartner from "@/components/IkonSkillsPartner";
 
 // Admin emails - only these users can see the Reports link
 const ADMIN_EMAILS = [
@@ -148,6 +149,7 @@ function Header() {
                 <Link href="#branding" className="text-gray-600 hover:text-blue-600 transition font-medium">
                   Branding
                 </Link>
+                <Link href="#ikon-skills" className="text-gray-600 hover:text-blue-600 transition font-medium">Courses</Link>
                 <Link href="#pricing" className="text-gray-600 hover:text-gray-900 transition">
                   Pricing
                 </Link>
@@ -558,6 +560,9 @@ export default function Home() {
       <Header />
 
       <main className="max-w-7xl mx-auto px-6 py-8">
+        {/* IKON SKILLS Co-Branded Partner section */}
+        <IkonSkillsPartner />
+
         <HeroSection
           query={query}
           setQuery={setQuery}

@@ -152,7 +152,7 @@ export default function BrandingServices() {
         <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-200 bg-white">
           <div className="relative w-full h-[280px] sm:h-[420px] md:h-[500px]">
             <Image
-              src="/branded-vehicle-blurred.jpeg"
+              src="/branded_vehicle_new.jpeg"
               alt="DAPC branded vehicle - full wrap fleet branding example"
               fill
               priority={false}

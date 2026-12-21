@@ -8,8 +8,15 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DAPC Visibility Tracker",
+  metadataBase: new URL("https://dapc.co.ke"),
+  title: "DAPC | BE VISIBLE GET FOUND",
   description: "Track your business visibility online",
+  openGraph: {
+    title: "DAPC | BE VISIBLE GET FOUND",
+    description: "Track your business visibility online",
+    url: "https://dapc.co.ke",
+    siteName: "DAPC",
+  },
 };
 
 export default function RootLayout({

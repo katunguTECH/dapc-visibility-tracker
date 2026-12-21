@@ -2,26 +2,17 @@
 "use client";
 
 import { useState, Suspense, useEffect } from "react";
-import { useAuth, useUser, UserButton } from '@clerk/nextjs';
+import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
 import VisibilityCard from "@/components/VisibilityCard";
 import Pricing from "@/components/Pricing";
-import TermsModal from "@/components/TermsModal";
 import { useFreeSearches } from "@/components/FreeSearchesTracker";
 import FreeSearchesModal from "@/components/FreeSearchesModal";
 import { hasCompletedFirstAudit, markFirstAuditCompleted } from "@/utils/audit-storage";
 import BrandingServices from "@/components/BrandingServices";
 import IkonSkillsPartner from "@/components/IkonSkillsPartner";
-
-// Admin emails - only these users can see the Reports link
-const ADMIN_EMAILS = [
-  'info@dapc.co.ke',
-  'katungu1@gmail.com',
-  'n.waswani@dapc.co.ke',
-  'h.munyoki@dapc.co.ke',
-  'k.ouko@dapc.co.ke'
-];
+import SiteHeader from "@/components/SiteHeader";
 
 // Loading component
 function LoadingState() {
@@ -60,165 +51,6 @@ function NoDataState() {
         Enter a business name above and click "Run Audit" to see visibility results
       </p>
     </div>
-  );
-}
-
-// Header Component - now includes "Documents" and "Branding" links
-function Header() {
-  const { isSignedIn } = useAuth();
-  const { user } = useUser();
-  const [showTerms, setShowTerms] = useState(false);
-  const [pendingAction, setPendingAction] = useState<'signin' | 'signup' | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [hasAcceptedTerms, setHasAcceptedTerms] = useState(false);
-
-  useEffect(() => {
-    if (isSignedIn && user?.primaryEmailAddress?.emailAddress) {
-      const userEmail = user.primaryEmailAddress.emailAddress;
-      setIsAdmin(ADMIN_EMAILS.includes(userEmail));
-    } else {
-      setIsAdmin(false);
-    }
-  }, [isSignedIn, user]);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setHasAcceptedTerms(localStorage.getItem('termsAccepted') === 'true');
-    }
-  }, []);
-
-  const handleTermsAccept = () => {
-    localStorage.setItem('termsAccepted', 'true');
-    setHasAcceptedTerms(true);
-    setShowTerms(false);
-    if (pendingAction === 'signin') {
-      window.location.href = '/sign-in';
-    } else if (pendingAction === 'signup') {
-      window.location.href = '/sign-up';
-    }
-    setPendingAction(null);
-  };
-
-  const handleTermsDecline = () => {
-    setShowTerms(false);
-    setPendingAction(null);
-  };
-
-  const handleSignInClick = (e: React.MouseEvent) => {
-    if (!hasAcceptedTerms) {
-      e.preventDefault();
-      setPendingAction('signin');
-      setShowTerms(true);
-    }
-  };
-
-  const handleSignUpClick = (e: React.MouseEvent) => {
-    if (!hasAcceptedTerms) {
-      e.preventDefault();
-      setPendingAction('signup');
-      setShowTerms(true);
-    }
-  };
-
-  return (
-    <>
-      <header className="border-b border-gray-100 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-4 hover:opacity-90 transition">
-              <div className="relative w-16 h-16">
-                <img
-                  src="/dapc-logo2.jpg"
-                  alt="DAPC Logo"
-                  className="w-full h-full object-contain rounded-lg"
-                />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  DAPC
-                </h1>
-                <p className="text-sm text-gray-500">Visibility Tracker</p>
-              </div>
-            </Link>
-
-            <div className="flex items-center gap-6">
-              <nav className="hidden md:flex items-center gap-6">
-                <Link href="#features" className="text-gray-600 hover:text-gray-900 transition">
-                  Features
-                </Link>
-                <Link href="#branding" className="text-gray-600 hover:text-blue-600 transition font-medium">
-                  Branding
-                </Link>
-                <Link href="#ikon-skills" className="text-gray-600 hover:text-blue-600 transition font-medium">Courses</Link>
-                <Link href="#pricing" className="text-gray-600 hover:text-gray-900 transition">
-                  Pricing
-                </Link>
-                <Link href="#about" className="text-gray-600 hover:text-gray-900 transition">
-                  About
-                </Link>
-                <Link
-                  href="/documents"
-                  className="text-gray-600 hover:text-blue-600 transition font-medium"
-                >
-                  Documents
-                </Link>
-              </nav>
-
-              <Link
-                href="/admin-reports"
-                className="text-gray-600 hover:text-blue-600 transition font-medium"
-              >
-                Admin Reports
-              </Link>
-
-              <Link
-                href="/prospects"
-                className="text-gray-600 hover:text-blue-600 transition font-medium"
-              >
-                AI Site Creator
-              </Link>
-
-              {isSignedIn ? (
-                <>
-                  <Link href="/dashboard" className="text-gray-600 hover:text-gray-900 transition">
-                    Dashboard
-                  </Link>
-                  {isAdmin && (
-                    <Link href="/admin/reports" className="text-gray-600 hover:text-blue-600 transition font-medium">
-                      Reports
-                    </Link>
-                  )}
-                  <UserButton afterSignOutUrl="/" />
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/sign-in"
-                    onClick={handleSignInClick}
-                    className="px-5 py-2 text-blue-600 font-medium hover:text-blue-700 transition"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/sign-up"
-                    onClick={handleSignUpClick}
-                    className="px-5 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition shadow-sm"
-                  >
-                    Get Started
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <TermsModal
-        isOpen={showTerms}
-        onAccept={handleTermsAccept}
-        onClose={handleTermsDecline}
-      />
-    </>
   );
 }
 
@@ -394,7 +226,7 @@ function FeaturesSection() {
   };
 
   return (
-    <div id="features" className="mb-20">
+    <div className="mb-20">
       <h2 className="text-3xl font-bold text-center mb-4">Powerful Features</h2>
       <p className="text-gray-600 text-center mb-12">Everything you need to dominate your market</p>
 
@@ -557,12 +389,10 @@ export default function Home() {
 
   return (
     <>
-      <Header />
+      <SiteHeader />
 
       <main className="max-w-7xl mx-auto px-6 py-8">
-        {/* IKON SKILLS Co-Branded Partner section */}
-        <IkonSkillsPartner />
-
+        <section id="features" className="scroll-mt-24">
         <HeroSection
           query={query}
           setQuery={setQuery}
@@ -621,15 +451,19 @@ export default function Home() {
 
         <FeaturesSection />
 
-        {/* Branding Services section */}
-        <BrandingServices />
-
         <div id="pricing" className="mt-12">
           <Pricing />
         </div>
+        </section>
+
+        {/* Courses (IKON SKILLS) */}
+        <IkonSkillsPartner />
+
+        {/* Branding Services section */}
+        <BrandingServices />
 
         {/* Footer with WhatsApp and email contact */}
-        <footer id="about" className="mt-20 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+        <footer className="mt-20 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
           <p>&copy; 2026 DAPC Visibility Tracker. All rights reserved.</p>
           <p className="mt-2">Empowering Kenyan businesses with data-driven insights</p>
           <p className="mt-1 text-xs text-gray-400">DAPC Visibility Tracker is a subsidiary of Lumee Ent. Limited</p>

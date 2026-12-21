@@ -474,7 +474,7 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
               <a
-                href="https://wa.me/254722973020?text=Hello!%20I%20need%20assistance%20with%20the%20DAPC%20Visibility%20Tracker.%20Can%20you%20help%20me%3F"
+                href="https://wa.me/254719584440?text=Hello!%20I%20need%20assistance%20with%20the%20DAPC%20Visibility%20Tracker.%20Can%20you%20help%20me%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-green-600 hover:text-green-700 transition-colors font-medium"

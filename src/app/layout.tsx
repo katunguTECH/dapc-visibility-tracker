@@ -30,7 +30,7 @@ export default function RootLayout({
         <body className={inter.className}>
           {children}
           <WhatsAppButton
-            phoneNumber="254722973020"
+            phoneNumber="254719584440"
             position="right"
             bottomOffset={20}
             message="Hello! I need assistance with the Visibility Tracker. Can you help me?"

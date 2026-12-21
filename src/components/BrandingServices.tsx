@@ -206,23 +206,6 @@ export default function BrandingServices() {
         </div>
       </div>
 
-      <div className="mb-16">
-        <h3 className="text-2xl font-bold text-center mb-8">DAPC Business Divisions</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { name: "DAPC Branding Studio", desc: "Corporate identity, graphic design, packaging and physical branding." },
-            { name: "DAPC Digital", desc: "Websites, SEO, GEO, social media and online marketing." },
-            { name: "DAPC Marketing & Activations", desc: "Events, campaigns, advertising and brand activations." },
-            { name: "DAPC Business Growth Solutions", desc: "SME visibility, lead generation, customer acquisition and digital business development." },
-          ].map((div) => (
-            <div key={div.name} className="bg-white rounded-xl border border-gray-100 p-5 text-center hover:shadow-md transition">
-              <h4 className="font-semibold text-gray-900 mb-2">{div.name}</h4>
-              <p className="text-xs text-gray-600">{div.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="text-center bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-10 text-white">
         <h3 className="text-3xl font-bold mb-3">Ready to Build Your Brand?</h3>
         <p className="opacity-90 mb-6 max-w-xl mx-auto">
